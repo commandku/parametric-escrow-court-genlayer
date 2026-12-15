@@ -14,3 +14,13 @@ Contract: 0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
 Explorer: https://explorer-studio.genlayer.com/address/0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
 
 Tests: 15 unit cases, 2 direct mode cases, GenVM lint passed.
+
+Seeded Studio lifecycle, simulated credits:
+- Pool funded 10000, six policies, five claims, all five claims FINALIZED, one unused policy EXPIRED_RELEASED.
+- SkyDelay APPROVED 100 percent, paid 1000, bond returned. Adjudicate tx 0x7e3508c20bfdda622e521ba02f0f0a3c5636b2441771f8a644b477e3dec20340. Finalize tx 0xe99a7a282126b00f97f973af3479dc5776905be881b448f96a032e78dfec9f90.
+- GadgetGuard DENIED exclusion with injected instruction ignored, paid 0, bond forfeited. Adjudicate tx 0x22a77e9821955aac849d80b98c3b383a26a8f310f54b0e22df09bb4d4f702c09. Finalize tx 0xc746bf4c5fad60090a35d92ae567c08265562388ec9c8624cf6d6c55744eef9e.
+- EventRain PARTIAL 50 percent shared cost, paid 600, bond returned. Adjudicate tx 0x48afefd7adfb460febd04068db3fa27224e9f963cd00255e9769b3005ec0e0e6. Finalize tx 0x0ffe940d013ce304c1fb5a1b86026f330119800f0c99b1be7d6d83a25404029a.
+- Harbor DENIED contradictory sources, disagreement 100, paid 0, bond forfeited. Adjudicate tx 0xd71c8f895da560864e32b43619bb75bb8d1c35166ba6725e7047c3f8845c9633. Finalize tx 0xd04ab1b816d44eec743ed28535c5b3e54e452ac54be8154ef9d2880db0ec3d9f.
+- Festival first DENIED, bonded appeal with authority counter evidence, final APPROVED 100 percent, paid 1100, claim bond and appeal bond returned. Appeal tx 0xbad8d3305cd9053535809b9641948ec4d87774c91d1dd8be6622c1ec1a769d04. Resolve tx 0x5178493a7ebc9a6178f10f26d881b551b186e2e1b7fc8a341f1f729632246217. Finalize tx 0x8fbc48379976734dbda901a57952b4f29755b9eaa8234b889ec96068984e0877.
+- Final pool state: total funded 10635, available 7935, reserved 0, paid 2700, bond held 0, bond returned 190, bond forfeited 85, invariant ok true.
+- Deploy tx 0x089be0aa3293e0fc88175b098d53f37116d4f35f6e75cec081d74e7dc26f3db4.

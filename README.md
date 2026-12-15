@@ -9,8 +9,8 @@ Credits are simulated testnet escrow accounting units stored on chain. No native
 ## Steward checklist
 
 - Demo: https://commandku.github.io/parametric-escrow-court-genlayer/
-- Contract: PENDING_DEPLOY
-- Explorer: PENDING_DEPLOY
+- Contract: 0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
+- Explorer: https://explorer-studio.genlayer.com/address/0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
 - Network: GenLayer Studio 61999
 - Architecture: docs/ARCHITECTURE.md
 - Examples: examples/example_lifecycle.md

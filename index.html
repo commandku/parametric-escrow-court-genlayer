@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Parametric Escrow Court. A GenLayer flagship where validators read policy and incident evidence, judge parametric claims, guard a protected pool, and settle appeals with bonds.">
+<title>Parametric Escrow Court</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Parametric Escrow Court home">
+    <span class="brandMark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" role="img" aria-hidden="true"><path d="M24 5v34M10 42h28M24 10H9m15 0h15M9 10l-5 13h10L9 10zm30 0l-5 13h10L39 10zM4 23a5 5 0 0 0 10 0M34 23a5 5 0 0 0 10 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span>
+      <strong>Parametric Escrow Court</strong>
+      <small>Protected pool. Bonded claims. Validator judgement.</small>
+    </span>
+  </a>
+  <nav class="topNav" aria-label="Page sections">
+    <a href="#pool">Pool</a>
+    <a href="#proof">Proof</a>
+    <a href="#policies">Policies</a>
+    <a href="#claims">Claims</a>
+    <a href="#activity">Activity</a>
+  </nav>
+  <div class="topMeta">
+    <span class="pill pillChain">Studio chain 61999</span>
+    <span class="pill pillWait" id="liveStatus">Waiting for contract address</span>
+  </div>
+</header>
+
+<main id="top" class="shell">
+  <section class="hero">
+    <div class="heroCopy">
+      <p class="eyebrow">GenLayer flagship demonstration</p>
+      <h1>The pool pays only when the evidence survives the court.</h1>
+      <p class="lede">A parametric policy promises a fixed benefit when a measurable trigger happens. Here validators fetch the policy page, the incident page, and a second source, then an LLM inside the contract applies the trigger, threshold, shared cost rule, and exclusions. Consensus records the verdict, exact quotes, disagreement, and awarded credits on chain.</p>
+      <div class="heroTags">
+        <span>Seeded pool accounting</span>
+        <span>Simulated credits only</span>
+        <span>Bonded appeal path</span>
+        <span>Literal quote evidence</span>
+      </div>
+      <p class="contractLine">Contract <code id="contractAddress">0x6d2dd1FeD70a6f9392432302C63C4342dFF74078</code> <button class="ghostBtn" id="copyContract" type="button">Copy</button></p>
+      <p class="finePrint">This page reads the contract directly from your browser. It needs no wallet and no private key. Until the address above is replaced after deployment, every amount below stays in a waiting state and no figure is invented.</p>
+    </div>
+
+    <aside class="panel healthPanel" id="pool" aria-labelledby="poolTitle">
+      <div class="panelHead">
+        <div>
+          <p class="kicker">Protected pool health</p>
+          <h2 id="poolTitle">Solvency at a glance</h2>
+        </div>
+        <span class="badge badgeWait" id="invariantBadge">Invariant waiting</span>
+      </div>
+      <div class="healthScore">
+        <div>
+          <span class="healthValue" id="healthValue">Waiting</span>
+          <span class="healthLabel">of the seeded pool still available</span>
+        </div>
+        <button class="primaryBtn" id="refreshBtn" type="button">Refresh live read</button>
+      </div>
+      <div class="poolBar" id="poolBar" role="img" aria-label="Pool split waiting for live data">
+        <span class="seg segAvailable" style="width:0%"></span>
+        <span class="seg segReserved" style="width:0%"></span>
+        <span class="seg segPaid" style="width:0%"></span>
+      </div>
+      <ul class="legend">
+        <li><i class="dot dotAvailable"></i>Available <strong id="legendAvailable">Waiting</strong></li>
+        <li><i class="dot dotReserved"></i>Reserved for active coverage <strong id="legendReserved">Waiting</strong></li>
+        <li><i class="dot dotPaid"></i>Paid as awarded credits <strong id="legendPaid">Waiting</strong></li>
+      </ul>
+      <div class="equation" aria-label="Solvency invariant equation">
+        <p class="equationTitle">Solvency invariant</p>
+        <p class="equationBody"><code>pool_total_funded</code> equals <code>pool_available</code> plus <code>pool_reserved</code> plus <code>pool_paid</code></p>
+        <p class="equationValues" id="invariantValues">Waiting for the first live state read.</p>
+        <p class="equationBody"><code>bond_held</code> plus <code>bond_returned</code> plus <code>bond_forfeited</code> equals every bond accounted for</p>
+        <p class="equationValues" id="bondValues">Waiting for the first live state read.</p>
+      </div>
+    </aside>
+  </section>
+
+  <section class="kpiGrid" aria-label="Contract totals">
+    <article class="kpi"><span>Pool funded total</span><strong id="kpiFunded">Waiting</strong><small>seeded funding plus premiums and forfeited bonds, all simulated credits</small></article>
+    <article class="kpi"><span>Pool available</span><strong id="kpiAvailable">Waiting</strong><small>simulated credits free to reserve</small></article>
+    <article class="kpi"><span>Pool reserved</span><strong id="kpiReserved">Waiting</strong><small>simulated credits locked behind active policy coverage</small></article>
+    <article class="kpi"><span>Awarded and paid</span><strong id="kpiPaid">Waiting</strong><small>simulated credits recorded as paid</small></article>
+    <article class="kpi"><span>Bonds currently held</span><strong id="kpiBondHeld">Waiting</strong><small>simulated credits held from claim and appeal bonds</small></article>
+    <article class="kpi"><span>Policies</span><strong id="kpiPolicies">Waiting</strong><small>parametric policies recorded on chain</small></article>
+    <article class="kpi"><span>Claims</span><strong id="kpiClaims">Waiting</strong><small>claims filed against those policies</small></article>
+    <article class="kpi"><span>Outcome rate</span><strong id="kpiOutcome">Waiting</strong><small>share of decided claims with an award above zero</small></article>
+  </section>
+
+  <section class="splitGrid">
+    <article class="panel" id="proof">
+      <div class="panelHead">
+        <div>
+          <p class="kicker">Consensus proof panel</p>
+          <h2>How a verdict earns trust</h2>
+        </div>
+        <span class="badge">Validators plus LLM</span>
+      </div>
+      <ol class="proofSteps">
+        <li><strong>Fetch independently.</strong> Each validator reads the policy page, the incident page, and a second source page for the same claim.</li>
+        <li><strong>Judge inside the contract.</strong> The LLM applies trigger, threshold, shared cost percent, exclusions, and coverage window to the incident facts.</li>
+        <li><strong>Quote literally.</strong> Policy, incident, and second source quotes must appear word for word in the fetched pages, so invented evidence fails validation.</li>
+        <li><strong>Agree or expose disagreement.</strong> The recorded disagreement score shows how far apart validator judgement landed before consensus settled.</li>
+        <li><strong>Reserve before promising.</strong> Publishing a policy locks its full coverage from available into reserved. Settlement moves only the awarded share to paid and releases the rest, so the pool can never promise the same credit twice.</li>
+        <li><strong>Appeal with skin in the game.</strong> A counter source and an appeal bond reopen judgement. The final verdict replaces the provisional one and bonds are returned or forfeited by rule.</li>
+      </ol>
+      <div class="proofNote">
+        <strong>Seeded versus simulated.</strong>
+        <span>The pool opens with seeded demonstration funding. Premiums and forfeited bonds then join the funded total by contract rule, and every bond, reserve, and award is simulated accounting in contract credits. No real money moves and no cash payout is promised.</span>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panelHead">
+        <div>
+          <p class="kicker">Claim lifecycle</p>
+          <h2>From filing to finality</h2>
+        </div>
+        <span class="badge">Bonded at both doors</span>
+      </div>
+      <ol class="lifecycle">
+        <li><span>1</span><div><strong>Policy published</strong><p>Trigger, threshold, exclusions, coverage, premium, and validity days are recorded with a public policy page, and full coverage is reserved from the pool at once.</p></div></li>
+        <li><span>2</span><div><strong>Claim filed with a bond</strong><p>The claimant names the policy, summarises the incident, links evidence, and posts a claim bond in simulated credits.</p></div></li>
+        <li><span>3</span><div><strong>Validators judge</strong><p>Consensus settles verdict and payout percent, with reasoning and literal quotes stored beside the claim.</p></div></li>
+        <li><span>4</span><div><strong>Reserve already locked</strong><p>Coverage was reserved when the policy published, so the verdict only decides how much of that reserve becomes awarded credits.</p></div></li>
+        <li><span>5</span><div><strong>Appeal window</strong><p>Counter evidence plus an appeal bond can challenge the provisional verdict before finality.</p></div></li>
+        <li><span>6</span><div><strong>Final settlement</strong><p>Final verdict and final payout percent close the claim. Bonds return to honest filers and forfeit on failed challenges.</p></div></li>
+      </ol>
+    </article>
+  </section>
+
+  <section class="panel tiersPanel" aria-labelledby="tiersTitle">
+    <div class="panelHead">
+      <div>
+        <p class="kicker">Awarded credits tiers</p>
+        <h2 id="tiersTitle">What each payout band means</h2>
+      </div>
+      <span class="badge">Counts follow live claims</span>
+    </div>
+    <div class="tierGrid">
+      <article class="tier tierFull"><span>Full award</span><strong>100 percent</strong><p>Trigger proven, no exclusion applies, full coverage awarded as simulated credits.</p><small id="tierFullCount">Waiting for claims</small></article>
+      <article class="tier tierMajor"><span>Majority award</span><strong>51 to 99 percent</strong><p>Trigger proven with a shared cost rule or a partial threshold reducing the award.</p><small id="tierMajorCount">Waiting for claims</small></article>
+      <article class="tier tierMinor"><span>Minority award</span><strong>1 to 50 percent</strong><p>Only part of the loss sits inside coverage, so a smaller share is awarded.</p><small id="tierMinorCount">Waiting for claims</small></article>
+      <article class="tier tierNone"><span>No award</span><strong>0 percent</strong><p>Trigger not proven or an exclusion controls, so the pool keeps its credits.</p><small id="tierNoneCount">Waiting for claims</small></article>
+    </div>
+    <p class="finePrint">Tier counts use the final payout percent once an appeal verdict or final settlement records it, and the provisional payout percent otherwise. Undecided claims sit outside every tier.</p>
+  </section>
+
+  <section class="panel" id="policies">
+    <div class="panelHead">
+      <div>
+        <p class="kicker">Policy register</p>
+        <h2>Policies guarding the pool</h2>
+      </div>
+      <span class="badge" id="policyCountBadge">Waiting</span>
+    </div>
+    <div id="policyList" class="policyGrid">
+      <div class="emptyState">
+        <strong>Waiting for deployment.</strong>
+        <p>Policies will appear here from the live <code>get_policies</code> read once the contract address is set. Nothing is shown early because a demonstration must not invent its own evidence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="claims">
+    <div class="panelHead">
+      <div>
+        <p class="kicker">Claim docket</p>
+        <h2>Claims, verdicts, and finality</h2>
+      </div>
+      <span class="badge" id="claimCountBadge">Waiting</span>
+    </div>
+    <div class="claimTools">
+      <div class="filterRow" role="group" aria-label="Claim filters">
+        <button type="button" class="filterBtn isActive" data-filter="all">All claims</button>
+        <button type="button" class="filterBtn" data-filter="final">Final</button>
+        <button type="button" class="filterBtn" data-filter="provisional">Provisional</button>
+        <button type="button" class="filterBtn" data-filter="awarded">Awarded</button>
+        <button type="button" class="filterBtn" data-filter="none">No award</button>
+      </div>
+      <label class="searchBox">Search<input id="claimSearch" type="search" placeholder="Claim key or summary" autocomplete="off"></label>
+      <label class="searchBox">Order
+        <select id="claimSort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="payout">Highest payout percent</option>
+        </select>
+      </label>
+    </div>
+    <p class="finePrint" id="claimFilterNote">Filters act on claims already read from chain. They never change contract state.</p>
+    <div id="claimList" class="claimGrid">
+      <div class="emptyState">
+        <strong>Waiting for deployment.</strong>
+        <p>Claim cards will appear here from the live <code>get_claims</code> read, each with verdict, finality, bonds, disagreement, reasoning, literal quotes, and evidence links.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="splitGrid">
+    <article class="panel" id="activity">
+      <div class="panelHead">
+        <div>
+          <p class="kicker">RPC activity log</p>
+          <h2>Every read, timed honestly</h2>
+        </div>
+        <span class="badge">Chain 61999</span>
+      </div>
+      <p class="finePrint">Latency is measured in this browser around each contract read. When the address is still pending, the log says so and records no call and no latency.</p>
+      <ol class="rpcLog" id="rpcLog" aria-live="polite"></ol>
+    </article>
+
+    <article class="panel">
+      <div class="panelHead">
+        <div>
+          <p class="kicker">Accounting honesty</p>
+          <h2>Seeded pool, simulated credits</h2>
+        </div>
+        <span class="badge badgeWarn">Testnet demonstration</span>
+      </div>
+      <ul class="honestyList">
+        <li><strong>Seeded</strong><span>The opening pool balance is demonstration funding. Premiums and forfeited bonds later join the funded total by contract rule.</span></li>
+        <li><strong>Simulated</strong><span>Premiums, claim bonds, appeal bonds, reserves, and awarded credits are ledger units inside the contract.</span></li>
+        <li><strong>Protected</strong><span>Full coverage leaves the available balance the moment a policy publishes, so the same credit cannot back two policies.</span></li>
+        <li><strong>Final</strong><span>Only final settlement closes a claim and moves credits. A provisional verdict can still be appealed with counter evidence and a bond.</span></li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Parametric Escrow Court on GenLayer Studio chain 61999. Simulated credits only. Seeded demonstration pool. No real funds, no cash payout, no financial advice.</p>
+</footer>
+
+<script src="assets/app.js"></script>
+<script type="module" src="assets/live.js"></script>
+</body>
+</html>

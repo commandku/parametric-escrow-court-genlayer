@@ -10,7 +10,7 @@ Credits are simulated testnet escrow accounting units. No real money moves. Cont
 
 Fresh repo: https://github.com/commandku/parametric-escrow-court-genlayer
 Fresh demo: https://commandku.github.io/parametric-escrow-court-genlayer/
-Contract: PENDING_DEPLOY
-Explorer: PENDING_DEPLOY
+Contract: 0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
+Explorer: https://explorer-studio.genlayer.com/address/0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
 
 Tests: 15 unit cases, 2 direct mode cases, GenVM lint passed.

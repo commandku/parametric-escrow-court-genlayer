@@ -2,7 +2,7 @@ import { createClient } from "https://esm.sh/genlayer-js@2.2.1";
 import { studionet } from "https://esm.sh/genlayer-js@2.2.1/chains";
 
 // Deployed Studio contract address.
-const CONTRACT = "0x6d2dd1FeD70a6f9392432302C63C4342dFF74078";
+const CONTRACT = "0x5DF56d0a1F1Aff0B86f608E885AcB6F257e1a12c";
 const CHAIN_ID = 61999;
 
 const $ = (id) => document.getElementById(id);

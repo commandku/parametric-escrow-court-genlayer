@@ -16,19 +16,22 @@ VERDICTS = ("APPROVED", "DENIED", "PARTIAL")
 
 
 def is_exact_quote(quote, page) -> bool:
+    """Padded quotes are rejected: original must equal stripped form
+    and be a literal substring of the page."""
     if not isinstance(quote, str) or not isinstance(page, str):
         return False
-    quote = quote.strip()
+    if quote != quote.strip():
+        return False
     return 0 < len(quote) <= MAX_QUOTE_CHARS and quote in page
 
 
 def exact_quote_or_raise(quote, page, label: str) -> str:
     if not is_exact_quote(quote, page):
         raise gl.vm.UserError(
-            "llm " + label + " must be a nonempty literal substring "
+            "llm " + label + " must be a nonempty unpadded literal substring "
             "of the fetched page and at most 240 characters"
         )
-    return quote.strip()
+    return quote
 
 
 def validate_bundle_urls(policy_url: str, incident_url: str, second_url: str) -> None:
@@ -313,7 +316,7 @@ Rules:
 6. DENIED means an exclusion applies, a required fact is contradicted or unproven, or the trigger is not met. Payout percent 0.
 7. PARTIAL means only part is covered, shared cost applies, or criteria are partly met. Payout percent 10 to 90 matching the covered share.
 8. disagreement_score is 0 when sources agree, 100 when the second source directly contradicts a required fact.
-9. Quotes must be copied character for character from their own page, nonempty, at most 240 characters. Never invent quotes. If there is no second page, second_quote must be an empty string.
+9. Quotes must be copied character for character from their own page, with no added whitespace at either end, nonempty, at most 240 characters. Never invent quotes. If there is no second page, second_quote must be an empty string.
 10. Reasoning must name the deciding rule and fact in one or two sentences.
 
 Structured policy:

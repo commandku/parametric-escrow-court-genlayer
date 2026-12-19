@@ -56,6 +56,9 @@ def t_quote_helpers():
     assert not mod.is_exact_quote("  ", "x")
     assert not mod.is_exact_quote("a"*241, "a"*300)
     expect_error(lambda: mod.exact_quote_or_raise("invented","page","policy_quote"))
+    for padded in (" more than 4 hours", "more than 4 hours ", "\tmore than 4 hours\n"):
+        assert not mod.is_exact_quote(padded, PAGES["https://example.com/policy"])
+        expect_error(lambda p=padded: mod.exact_quote_or_raise(p,PAGES["https://example.com/policy"],"policy_quote"))
 def t_bundle_urls():
     mod.validate_bundle_urls("https://a.example/p","https://a.example/i","https://a.example/s")
     expect_error(lambda: mod.validate_bundle_urls("https://a.example/p","https://a.example/p",""))
@@ -145,6 +148,8 @@ def t_invented_quote_rejected():
     c=fresh(); c.fund_pool(5000); pid=make_policy(c)
     cid=c.file_claim(pid,"k8","x","https://example.com/incident","",10,10)
     LLM={"verdict":"APPROVED","payout_percent":100,"disagreement_score":0,"reasoning":"x","policy_quote":"invented quote","incident_quote":"6 hours 30 minutes","second_quote":""}
+    expect_error(lambda: c.adjudicate_claim(cid,11))
+    LLM["policy_quote"]=" more than 4 hours\n"
     expect_error(lambda: c.adjudicate_claim(cid,11))
     assert json.loads(c.get_claim(cid))["status"]=="FILED"; invariant(c)
 def t_ambiguous_partial():

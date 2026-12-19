@@ -26,5 +26,7 @@ def test_validator_rejects_invented_quote(direct_vm, direct_deploy, direct_alice
     contract.adjudicate_claim(cid,11)
     invented = {"verdict":"APPROVED","payout_percent":100,"disagreement_score":0,"reasoning":"x","policy_quote":"invented quote","incident_quote":"6 hours 30 minutes","second_quote":""}
     assert direct_vm.run_validator(leader_result=invented) is False
+    padded = dict(invented); padded["policy_quote"] = " more than 4 hours\n"
+    assert direct_vm.run_validator(leader_result=padded) is False
     valid = dict(invented); valid["policy_quote"] = "more than 4 hours"
     assert direct_vm.run_validator(leader_result=valid) is True

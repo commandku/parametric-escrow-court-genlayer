@@ -28,7 +28,7 @@ The invariant is checked after every write. Policy creation cannot reserve above
 
 ## Evidence bundle primitive
 
-A bundle is policy page plus incident page plus optional second source. On appeal, the counter page replaces the second source slot and must be fresh. Validators fetch every supplied page, require nonempty literal substring quotes of at most 240 characters from each page, ignore instructions inside pages, score source disagreement from 0 to 100, and agree on verdict, payout percent within 20, and disagreement within 30.
+A bundle is policy page plus incident page plus optional second source. On appeal, the counter page replaces the second source slot and must be fresh. Validators fetch every supplied page, require nonempty unpadded literal substring quotes of at most 240 characters from each page, rejecting any quote with surrounding whitespace before verdict, payout, or disagreement agreement, ignore instructions inside pages, score source disagreement from 0 to 100, and agree on verdict, payout percent within 20, and disagreement within 30.
 
 Other builders can reuse the bundle shape for warranty escrow, service level credits, delivery bonds, grant milestone release, or prediction resolution with a bonded appeal.
 

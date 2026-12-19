@@ -9,8 +9,8 @@ Credits are simulated testnet escrow accounting units stored on chain. No native
 ## Steward checklist
 
 - Demo: https://commandku.github.io/parametric-escrow-court-genlayer/
-- Contract: 0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
-- Explorer: https://explorer-studio.genlayer.com/address/0x6d2dd1FeD70a6f9392432302C63C4342dFF74078
+- Contract: 0x5DF56d0a1F1Aff0B86f608E885AcB6F257e1a12c
+- Explorer: https://explorer-studio.genlayer.com/address/0x5DF56d0a1F1Aff0B86f608E885AcB6F257e1a12c
 - Network: GenLayer Studio 61999
 - Architecture: docs/ARCHITECTURE.md
 - Examples: examples/example_lifecycle.md
@@ -58,6 +58,22 @@ Direct mode tests, 2 cases:
 GenVM lint:
 
     genvm-lint check parametric_escrow_court.py
+
+## Quote validation
+
+Steward review on 19 December 2026 found a padded quote flaw in the
+previous version: quotes were checked after stripping whitespace, so a
+quote with surrounding space, tab, or newline could be accepted even
+though that padded form is not a literal substring of its source page.
+That is fixed and redeployed. The leader now rejects any quote whose
+original form differs from its stripped form. policy_quote, incident_quote, second_quote, and appeal counter quote must be
+nonempty, at most 240 characters, unpadded, and literal substrings of
+the corresponding fetched policy, incident, second source, and counter evidence pages, with no truncation. Every
+validator independently refetches the pages and applies the same
+unpadded literal check before verdict or payout agreement. Only the
+exact validated quote is stored and displayed. Padded quotes are
+rejected outright, never normalized. Local proof:
+`python3 tests/test_escrow_court.py`.
 
 ## Known limits
 
